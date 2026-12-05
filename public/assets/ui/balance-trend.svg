@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="170" height="43" viewBox="0 0 170 43" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Illustrative balance trend" clip-path="url(#clip0_0_50)">
+<g id="Vector">
+<path d="M0 39H170ZM0 21H170ZM0 3H170Z" fill="black"/>
+<path d="M0 39H170M0 21H170M0 3H170" stroke-width="0.5" stroke="#526045"/>
+</g>
+<path id="Vector_2" d="M0 33C12 34 16 25 27 29C38 33 42 34 53 25C64 16 68 21 76 21C84 21 87 7 100 9C113 11 111 18 122 14C133 10 135 6 147 8C159 10 160 3 170 2" stroke-width="1.5" stroke="#B8C95A"/>
+</g>
+<defs>
+<clipPath id="clip0_0_50">
+<rect width="170" height="43" fill="white"/>
+</clipPath>
+</defs>
+</svg>
