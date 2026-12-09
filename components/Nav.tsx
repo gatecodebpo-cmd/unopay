@@ -29,6 +29,7 @@ export default function Nav({ dark = false, fluid = false, wide = false }: { dar
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -60,12 +61,15 @@ export default function Nav({ dark = false, fluid = false, wide = false }: { dar
     const away = (e: Event) => {
       if (!(e.target as Element).closest?.(".nav-group")) setOpen(null);
     };
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(null); setMenu(false); } };
+    const wide = () => window.innerWidth > 960 && setMenu(false);
+    window.addEventListener("resize", wide);
     document.addEventListener("pointerdown", away);
     document.addEventListener("keydown", esc);
     return () => {
       document.removeEventListener("pointerdown", away);
       document.removeEventListener("keydown", esc);
+      window.removeEventListener("resize", wide);
     };
   }, []);
 
@@ -86,7 +90,7 @@ export default function Nav({ dark = false, fluid = false, wide = false }: { dar
   return (
     <header
       ref={root}
-      className={`nav${dark ? " nav-dark" : ""}${fluid ? " nav-fluid" : ""}${wide ? " nav-wide" : ""}${scrolled ? " scrolled" : ""}${hidden ? " hidden" : ""}`}
+      className={`nav${dark ? " nav-dark" : ""}${fluid ? " nav-fluid" : ""}${wide ? " nav-wide" : ""}${scrolled || menu ? " scrolled" : ""}${hidden && !menu ? " hidden" : ""}${menu ? " menu-open" : ""}`}
     >
       <div className="wrap nav-inner">
         <a href="/" className="nav-logo">
@@ -129,8 +133,28 @@ export default function Nav({ dark = false, fluid = false, wide = false }: { dar
           <a href="/#waitlist" className="btn btn-primary">
             Get started
           </a>
+          <button
+            type="button"
+            className="nav-burger"
+            aria-label={menu ? "Close menu" : "Open menu"}
+            aria-expanded={menu}
+            onClick={() => setMenu((m) => !m)}
+          >
+            <i /><i />
+          </button>
         </div>
         <span className="nav-hair" />
+      </div>
+      <div className="nav-drawer" aria-hidden={!menu}>
+        {GROUPS.map((g) => (
+          <div className="nd-group" key={g.label}>
+            <p>{g.label}</p>
+            {g.items.map(([label, href]) => (
+              <a key={label} href={href} tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)}>{label}</a>
+            ))}
+          </div>
+        ))}
+        <a href="/#waitlist" className="btn btn-primary nd-cta" tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)}>Get started</a>
       </div>
     </header>
   );

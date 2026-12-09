@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger, onIntro, prefersReducedMotion } from "@/lib/gsap";
 import PaymentCard from "./PaymentCard";
+import { DESKTOP, MOBILE } from "@/lib/story";
 
 const NOTE = "Private banking designed for calm minds and modern lifestyles.".split(" ");
 
@@ -88,33 +89,66 @@ export default function Hero() {
       };
       window.addEventListener("pointermove", move);
 
-      // ---- scroll story: the page pins while the card travels ----
-      const st = gsap.timeline({
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * 1.4)}`,
-          pin: true,
-          scrub: 0.8,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-        defaults: { ease: "none" },
+      // ---- scroll story: the page pins while the card travels (roomy desktop screens only) ----
+      const mm = gsap.matchMedia();
+      mm.add(DESKTOP, () => {
+        const st = gsap.timeline({
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: () => `+=${Math.round(window.innerHeight * 1.4)}`,
+            pin: true,
+            scrub: 0.8,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+          defaults: { ease: "none" },
+        });
+        const card = el.querySelector<HTMLElement>(".hero-card-in")!;
+        const toCenter = () => el.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2);
+        st
+          // phase 1 — copy lifts away, card glides to centre and grows
+          .to(".hero-msg", { y: -80, opacity: 0, ease: "power1.in", duration: 0.8 }, 0)
+          .to(".hero-note", { y: -50, opacity: 0, duration: 0.6 }, 0)
+          .to(".hero-card-pos", { x: () => toCenter(), scale: 1.45, rotateZ: 6, ease: "power2.inOut", duration: 1 }, 0)
+          .to(".hero-bg img", { yPercent: 6, scale: 1.1, duration: 2 }, 0)
+          // phase 2 — the card tips edge-on and falls through the page
+          .to(".hero-card-pos", { y: 620, rotateY: -84, rotateX: 22, scale: 0.9, opacity: 0, ease: "power2.in", duration: 1 }, 1)
+          .to(".hero-mist", { opacity: 0.0, duration: 1 }, 1);
       });
-      const card = el.querySelector<HTMLElement>(".hero-card-in")!;
-      const toCenter = () => el.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2);
-      st
-        // phase 1 — copy lifts away, card glides to centre and grows
-        .to(".hero-msg", { y: -80, opacity: 0, ease: "power1.in", duration: 0.8 }, 0)
-        .to(".hero-note", { y: -50, opacity: 0, duration: 0.6 }, 0)
-        .to(".hero-card-pos", { x: () => toCenter(), scale: 1.45, rotateZ: 6, ease: "power2.inOut", duration: 1 }, 0)
-        .to(".hero-bg img", { yPercent: 6, scale: 1.1, duration: 2 }, 0)
-        // phase 2 — the card tips edge-on and falls through the page
-        .to(".hero-card-pos", { y: 620, rotateY: -84, rotateX: 22, scale: 0.9, opacity: 0, ease: "power2.in", duration: 1 }, 1)
-        .to(".hero-mist", { opacity: 0.0, duration: 1 }, 1);
+
+      // phones/tablets: the card rests faintly behind the copy; on scroll the copy fades and the card pops forward
+      mm.add(MOBILE, () => {
+        gsap.set(".hero-card-float", { opacity: 0.1 });
+        gsap.set(".hero-card-pos", { y: 90, scale: 0.85 });
+        const st = gsap.timeline({
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: () => `+=${Math.round(window.innerHeight * 1.5)}`,
+            pin: true,
+            scrub: 1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+          defaults: { ease: "none" },
+        });
+        st
+          .to(".hero-msg", { y: -60, opacity: 0, ease: "power1.in", duration: 0.8 }, 0)
+          // the card slowly rises out of the haze and comes into focus
+          .to(".hero-card-float", { opacity: 1, ease: "power1.inOut", duration: 1.3 }, 0.1)
+          .to(".hero-card-pos", { y: 0, scale: 1.1, rotateZ: 6, ease: "power2.inOut", duration: 1.4 }, 0)
+          .to(".hero-bg img", { yPercent: 6, scale: 1.1, duration: 2.6 }, 0)
+          // then it tips edge-on and falls away, as on desktop
+          .to(".hero-card-pos", { y: 520, rotateY: -84, rotateX: 22, scale: 1.1, opacity: 0, ease: "power2.in", duration: 1 }, 1.6)
+          .to(".hero-mist", { opacity: 0, duration: 1 }, 1.6);
+        return () => { gsap.set(".hero-card-float", { clearProps: "opacity" }); gsap.set(".hero-card-pos", { clearProps: "all" }); };
+      });
+
 
       return () => {
         off();
+        mm.revert();
         window.removeEventListener("pointermove", move);
       };
     }, el);
