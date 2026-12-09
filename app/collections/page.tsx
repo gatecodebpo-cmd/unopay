@@ -8,7 +8,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Collections — UNOPAY",
+  title: "Collections — UNOPE",
   description: "Create a unique virtual account for each customer and match collections to your ledger.",
 };
 

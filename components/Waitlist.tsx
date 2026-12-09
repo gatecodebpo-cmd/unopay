@@ -28,7 +28,6 @@ export default function Waitlist() {
       // hills slide up into the valley while the headline is written by scrolling
       tl.from(".waitlist-bg", { yPercent: 40, opacity: 0, duration: 2, ease: "power2.out" }, 0)
         .from(".waitlist-bg img", { scale: 1.3, duration: 3, ease: "power1.out" }, 0)
-        .from(".waitlist .pill-wrap", { opacity: 0, y: 24, duration: 0.7 }, 0.2)
         .from(".waitlist .ch", { opacity: 0, filter: "blur(10px)", y: 10, stagger: 0.03, duration: 0.4, ease: "power1.out" }, 0.5)
         .from(".waitlist-inner .d", { opacity: 0, y: 26, duration: 0.8 }, 1.7)
         .from(".wl-form", { opacity: 0, y: 34, scale: 0.96, duration: 0.9 }, 2.1)
@@ -39,7 +38,6 @@ export default function Waitlist() {
 
     mm.add(MOBILE, () => {
       const trigger = { trigger: ".waitlist-inner", start: "top 80%", once: true };
-      gsap.from(".waitlist .pill-wrap", { opacity: 0, y: 20, duration: 0.8, ease: "power3.out", scrollTrigger: trigger });
       gsap.from(".waitlist .ch", { opacity: 0, filter: "blur(8px)", duration: 0.35, stagger: 0.03, ease: "power1.out", delay: 0.3, scrollTrigger: trigger });
       gsap.from(".waitlist-inner .d, .wl-form, .wl-legal", { opacity: 0, y: 24, duration: 0.9, stagger: 0.15, delay: 1.4, ease: "power3.out", scrollTrigger: trigger });
     }, el);
@@ -116,13 +114,6 @@ export default function Waitlist() {
       </div>
 
       <div className="wrap waitlist-inner">
-        <div className="pill-wrap">
-          <span className="pill">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/ui/olive-dot.svg" alt="" />
-            Early access
-          </span>
-        </div>
         <h2 className="section-title" aria-label={LINES.join(" ")}>
           {LINES.map((line) => (
             <span key={line} style={{ display: "block" }} aria-hidden>

@@ -7,7 +7,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Use cases — UNOPAY",
+  title: "Use cases — UNOPE",
   description: "Bring collections, payouts and UPI into the workflows your business actually runs.",
 };
 

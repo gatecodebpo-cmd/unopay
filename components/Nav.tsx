@@ -3,21 +3,36 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, onIntro } from "@/lib/gsap";
 
-const LINKS = [
-  ["Payouts", "/payouts"],
-  ["Collections", "/collections"],
-  ["UPI", "/upi"],
-  ["Use cases", "/use-cases"],
-] as const;
+const GROUPS: { label: string; items: [string, string][] }[] = [
+  { label: "Products", items: [
+    ["Payouts", "/payouts"],
+    ["Collections", "/collections"],
+    ["UPI", "/upi"],
+  ] },
+  { label: "Solutions", items: [
+    ["Use cases", "/use-cases"],
+    ["Marketplace", "/marketplace"],
+  ] },
+  { label: "Developers", items: [
+    ["Documentation", "/documentation"],
+    ["Sandbox", "/sandbox"],
+  ] },
+  { label: "Company", items: [
+    ["About", "/about"],
+    ["Pricing", "/pricing"],
+    ["Contact", "/contact"],
+  ] },
+];
 
-export default function Nav({ dark = false, fluid = false }: { dark?: boolean; fluid?: boolean }) {
+export default function Nav({ dark = false, fluid = false, wide = false }: { dark?: boolean; fluid?: boolean; wide?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.set(".nav-logo, .nav-links a, .nav-actions > *", { opacity: 0, y: -14 });
+      gsap.set(".nav-logo, .nav-group, .nav-actions > *", { opacity: 0, y: -14 });
       gsap.set(".nav-hair", { scaleX: 0 });
     }, root.current ?? undefined);
     // pages without the loader (product pages) play the nav entrance right away
@@ -28,7 +43,7 @@ export default function Nav({ dark = false, fluid = false }: { dark?: boolean; f
           .timeline({ delay: 0.15 })
           .to(".nav-logo", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" })
           .to(
-            ".nav-links a, .nav-actions > *",
+            ".nav-group, .nav-actions > *",
             { opacity: 1, y: 0, duration: 0.7, stagger: 0.06, ease: "power3.out" },
             0.1,
           )
@@ -42,10 +57,24 @@ export default function Nav({ dark = false, fluid = false }: { dark?: boolean; f
   }, []);
 
   useEffect(() => {
+    const away = (e: Event) => {
+      if (!(e.target as Element).closest?.(".nav-group")) setOpen(null);
+    };
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", esc);
+    };
+  }, []);
+
+  useEffect(() => {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 40);
+      if (y !== last) setOpen(null);
       if (!fluid && y > 400 && y > last + 4) setHidden(true);
       else if (y < last - 4) setHidden(false);
       last = y;
@@ -57,17 +86,40 @@ export default function Nav({ dark = false, fluid = false }: { dark?: boolean; f
   return (
     <header
       ref={root}
-      className={`nav${dark ? " nav-dark" : ""}${fluid ? " nav-fluid" : ""}${scrolled ? " scrolled" : ""}${hidden ? " hidden" : ""}`}
+      className={`nav${dark ? " nav-dark" : ""}${fluid ? " nav-fluid" : ""}${wide ? " nav-wide" : ""}${scrolled ? " scrolled" : ""}${hidden ? " hidden" : ""}`}
     >
       <div className="wrap nav-inner">
         <a href="/" className="nav-logo">
-          UNOPAY
+          UNOPE
         </a>
         <nav className="nav-links" aria-label="Primary">
-          {LINKS.map(([label, href]) => (
-            <a key={label} href={href}>
-              {label}
-            </a>
+          {GROUPS.map((g) => (
+            <div
+              key={g.label}
+              className={`nav-group${open === g.label ? " open" : ""}`}
+              onMouseEnter={() => setOpen(g.label)}
+              onMouseLeave={() => setOpen(null)}
+            >
+              <button
+                type="button"
+                className="nav-trigger"
+                aria-expanded={open === g.label}
+                aria-haspopup="true"
+                onClick={() => setOpen(open === g.label ? null : g.label)}
+              >
+                {g.label}
+                <i className="nav-chev" aria-hidden />
+              </button>
+              <div className="nav-menu">
+                <div className="nav-menu-in">
+                  {g.items.map(([label, href]) => (
+                    <a key={label} href={href}>
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
           ))}
         </nav>
         <div className="nav-actions">

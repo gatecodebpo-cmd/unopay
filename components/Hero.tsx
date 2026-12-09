@@ -162,7 +162,7 @@ export default function Hero() {
           </h1>
           <div className="hero-details">
             <p className="intro h-fade">
-              UNOPAY is a private banking app that handles your everyday spending, transfers, and
+              UNOPE is a private banking app that handles your everyday spending, transfers, and
               savings with clear fees and no clutter. Set up in minutes.
             </p>
             <div className="hero-actions h-fade">

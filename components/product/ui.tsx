@@ -44,17 +44,21 @@ export function Actions({
   primary,
   secondary,
   center,
+  primaryHref = "/#waitlist",
+  secondaryHref = "/#faq",
 }: {
   primary: string;
   secondary: string;
   center?: boolean;
+  primaryHref?: string;
+  secondaryHref?: string;
 }) {
   return (
     <div className={`pp-actions${center ? " center" : ""}`} data-reveal>
-      <Link href="/#waitlist" className="btn btn-primary">
+      <Link href={primaryHref} className="btn btn-primary">
         {primary}
       </Link>
-      <Link href="/#faq" className="btn pp-ghost">
+      <Link href={secondaryHref} className="btn pp-ghost">
         {secondary}
       </Link>
     </div>
@@ -90,35 +94,4 @@ export function PriceTable({
   );
 }
 
-export function Closing({
-  a = "Big ideas deserve",
-  b = "a better foundation.",
-  sub = "Let's build your next financial experience, together.",
-}: { a?: string; b?: string; sub?: string } = {}) {
-  return (
-    <section className="pp-closing">
-      <div className="pp-closing-bg" aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/ui/landscape.png" alt="" data-parallax="0.05" />
-        <span />
-      </div>
-      <div className="pp-closing-in">
-        <p className="pp-eyebrow center" data-reveal>
-          BUILD WHAT&apos;S NEXT
-        </p>
-        <Title a={a} b={b} className="center" />
-        <p className="pp-sub" data-reveal>
-          {sub}
-        </p>
-        <div className="pp-actions center" data-reveal>
-          <Link href="/#waitlist" className="btn btn-primary">
-            Get Started
-          </Link>
-          <Link href="/#faq" className="btn pp-ghost">
-            Or explore the documentation ↗
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
+export { default as Closing } from "./Closing";

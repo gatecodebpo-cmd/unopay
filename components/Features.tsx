@@ -32,7 +32,7 @@ const CARDS: Card[] = [
   {
     icon: "icon-savings.svg",
     title: "Automatic savings goals",
-    body: "Set a goal, choose an amount, and UNOPAY moves funds on the schedule you pick. Pause or withdraw anytime.",
+    body: "Set a goal, choose an amount, and UNOPE moves funds on the schedule you pick. Pause or withdraw anytime.",
   },
   {
     icon: "icon-fees.svg",

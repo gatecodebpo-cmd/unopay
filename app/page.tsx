@@ -15,7 +15,7 @@ export default function Page() {
     <>
       <Loader />
       <SmoothScroll />
-      <Nav />
+      <Nav wide />
       <main>
         <Hero />
         <Features />

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, INTRO_EVENT, prefersReducedMotion } from "@/lib/gsap";
 
-const WORD = "UNOPAY".split("");
+const WORD = "UNOPE".split("");
 
 export default function Loader() {
   const root = useRef<HTMLDivElement>(null);

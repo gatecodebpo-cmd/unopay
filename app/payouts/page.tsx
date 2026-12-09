@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Payouts — UNOPAY",
+  title: "Payouts — UNOPE",
   description: "Pay vendors, partners and customers through one developer-friendly API.",
 };
 

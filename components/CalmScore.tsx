@@ -134,7 +134,7 @@ export default function CalmScore() {
               <span className="caret" aria-hidden />
             </p>
             <div>
-              <p className="who">Early tester, UNOPAY waitlist.</p>
+              <p className="who">Early tester, UNOPE waitlist.</p>
               <p className="who-note">
                 Testimonial placeholder. Replace with verified customer feedback.
               </p>

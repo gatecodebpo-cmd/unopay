@@ -14,6 +14,22 @@ export default function ProductMotion() {
     const q = <T extends HTMLElement>(sel: string, scope: ParentNode = root) =>
       gsap.utils.toArray<T>(sel, scope);
 
+    // Card grids tell their story with the scroll: cards arrive one after another from the side
+    // they sit on (left column from the left, right column from the right, middle rises).
+    root.querySelectorAll<HTMLElement>(".xp-cards, .pp-duo, .pp-grid2, .dc-errs").forEach((grid) => {
+      if (grid.closest("[data-hero]")) return;
+      const kids = Array.from(grid.children) as HTMLElement[];
+      if (kids.length < 2) return;
+      grid.removeAttribute("data-group");
+      const gr = grid.getBoundingClientRect();
+      kids.forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const mid = gr.width ? (r.left + r.width / 2 - gr.left) / gr.width : 0.5;
+        c.setAttribute("data-step", "");
+        c.setAttribute("data-from", mid < 0.34 ? "left" : mid > 0.66 ? "right" : "up");
+      });
+    });
+
     // ---------------------------------------------------------------
     // Always on: hero choreography + ambient loops
     // ---------------------------------------------------------------
@@ -102,6 +118,17 @@ export default function ProductMotion() {
           scrollTrigger: { trigger: el, start: "top 92%", once: true },
         });
       });
+      // whole-number count-up (About page facts)
+      q("[data-num]").forEach((el) => {
+        const end = parseInt(el.dataset.num ?? "0", 10);
+        const o = { v: 0 };
+        el.textContent = "0";
+        gsap.to(o, {
+          v: end, duration: 1.6, ease: "power3.out",
+          onUpdate: () => (el.textContent = String(Math.round(o.v))),
+          scrollTrigger: { trigger: el, start: "top 90%", once: true },
+        });
+      });
       q("[data-group]").filter(ok).forEach((g) => {
         gsap.from(Array.from(g.children), {
           opacity: 0, y: 36, duration: 0.9, stagger: 0.12, ease: "power3.out",
@@ -134,6 +161,9 @@ export default function ProductMotion() {
             scale: f === "up" ? 0.95 : 1,
             duration: 1,
           }, i * 0.8);
+          // a connecting arrow appears right after its card has landed, before the next card starts
+          const ar = el.querySelector<HTMLElement>(":scope > .arrow");
+          if (ar) tl.from(ar, { opacity: 0, duration: 0.35, ease: "none" }, i * 0.8 + 0.85);
         });
         q("[data-line]", par).forEach((l) =>
           tl.fromTo(l, { scaleY: 0 }, { scaleY: 1, duration: items.length * 0.8 + 0.2, ease: "none", transformOrigin: "50% 0%" }, 0),

@@ -70,62 +70,76 @@ export default function UseCases() {
     if (prefersReducedMotion()) return;
     const mm = gsap.matchMedia();
 
-    // Normal page scroll (no pinning): each chapter opens as its row reaches the reading line,
-    // the previous one folds away, and scrolling back up reverses it.
+    // Normal page scroll (no pinning). The accordion is driven by the scrollbar itself:
+    // as the section travels up the screen, chapters open and fold in order, scrubbed and reversible.
     mm.add(DESKTOP, () => {
       const chapters = gsap.utils.toArray<HTMLElement>(".uc-ch", el);
       const bodies = chapters.map((c) => c.querySelector<HTMLElement>(".uc-body")!);
+      const list = el.querySelector<HTMLElement>(".uc-list")!;
       const inner = (i: number) => gsap.utils.toArray<HTMLElement>(".uc-fade", bodies[i]);
 
+      // keep the section's height constant (tallest open state) so scroll positions never shift
+      gsap.set(bodies, { height: "auto", opacity: 1 });
+      list.style.minHeight = "0px";
+      const all = list.offsetHeight;
+      const hs = bodies.map((b) => b.offsetHeight);
+      list.style.minHeight = `${all - hs.reduce((x, y) => x + y, 0) + Math.max(...hs)}px`;
       gsap.set(bodies, { height: 0, opacity: 0 });
       chapters.forEach((c) => c.classList.remove("open"));
 
-      let current = -1;
-      let target = -1;
-      let busy = false;
-      const show = (i: number) => {
-        current = i;
-        chapters.forEach((c, k) => c.classList.toggle("open", k === i));
+      // one chapter open at a time, chosen by where the scroll is. Anchors are measured from the
+      // all-folded layout, so the chosen chapter's header always lands ~30% down the screen with
+      // its whole body visible, and nothing can stay open "by hold".
+      // Chapter i is chosen by scroll distance (STEP px each, independent of layout), and the
+      // accordion only ever advances ONE chapter at a time, so a fast wheel can't skip one.
+      const STEP = 110;
+      let anchors: number[] = [];
+      const measure = () => {
+        const top = list.getBoundingClientRect().top + window.scrollY;
+        const line = window.innerHeight * 0.38;
+        anchors = chapters.map((_, i) => top - line + i * STEP);
+      };
+      let cur = -2, target = -1, timer = 0;
+      const show = (idx: number) => {
+        cur = idx;
+        chapters.forEach((c, k) => c.classList.toggle("open", k === idx));
         bodies.forEach((b, k) => {
-          if (k === i) {
-            gsap.to(b, { height: "auto", opacity: 1, duration: 0.9, ease: "power3.inOut", overwrite: true });
-            gsap.fromTo(inner(k), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, delay: 0.25, ease: "power3.out", overwrite: true });
+          if (k === idx) {
+            gsap.to(b, { height: "auto", opacity: 1, duration: 1.2, ease: "power3.inOut", overwrite: true });
+            gsap.fromTo(inner(k), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.09, ease: "power3.out", delay: 0.3, overwrite: true });
           } else {
-            gsap.to(b, { height: 0, opacity: 0, duration: 0.8, ease: "power3.inOut", overwrite: true });
+            gsap.to(b, { height: 0, opacity: 0, duration: 1.0, ease: "power3.inOut", overwrite: true });
           }
         });
       };
-      // chapters are opened strictly in order: the next one waits until the current one has finished
       const advance = () => {
-        if (busy || current === target) return;
-        busy = true;
-        show(current + Math.sign(target - current));
-        gsap.delayedCall(1.15, () => {
-          busy = false;
-          advance();
-        });
+        timer = 0;
+        if (cur === target) return;
+        show(target < cur ? Math.max(target, cur - 1) : Math.min(target, Math.max(cur, -1) + 1));
+        if (cur !== target) timer = window.setTimeout(advance, 900);
       };
-      const setTarget = (v: number) => {
-        target = v;
-        advance();
-      };
-
-      // progress is measured in scroll distance past the section start, so it never depends on layout
-      const PER = () => window.innerHeight * 0.42;
+      measure();
       const st = ScrollTrigger.create({
         trigger: el,
-        start: "top 55%",
-        end: "max",
-        onUpdate: (self) => {
-          const dist = window.scrollY - self.start;
-          setTarget(dist < 0 ? -1 : Math.min(chapters.length - 1, Math.floor(dist / PER())));
+        start: "top bottom",
+        end: "bottom top",
+        onRefresh: measure,
+        onUpdate: () => {
+          const y = window.scrollY;
+          let idx = -1;
+          anchors.forEach((a, i) => { if (y >= a) idx = i; });
+          target = idx;
+          if (!timer) advance();
         },
-        onLeaveBack: () => setTarget(-1),
       });
+      const tl = { scrollTrigger: st, kill: () => {} };
+
 
       return () => {
-        st.kill();
-        gsap.killTweensOf(bodies);
+        window.clearTimeout(timer);
+        tl.scrollTrigger?.kill();
+        tl.kill();
+        list.style.minHeight = "";
         gsap.set(bodies, { clearProps: "height,opacity" });
         gsap.set(el.querySelectorAll(".uc-fade"), { clearProps: "all" });
         chapters.forEach((c) => c.classList.add("open"));

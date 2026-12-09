@@ -8,7 +8,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "UPI API — UNOPAY",
+  title: "UPI API — UNOPE",
   description: "Create merchant UPI IDs, generate QR codes and connect payment callbacks to your product.",
 };
 

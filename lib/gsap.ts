@@ -14,7 +14,7 @@ export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Fired by the loader when the intro finishes (or immediately if there is none). */
-export const INTRO_EVENT = "unopay:intro";
+export const INTRO_EVENT = "unope:intro";
 
 export function onIntro(cb: () => void) {
   const w = window as unknown as { __introDone?: boolean };

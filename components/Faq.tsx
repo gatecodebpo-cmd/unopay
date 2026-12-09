@@ -5,15 +5,15 @@ import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
 const FAQ = [
   [
-    "What is UNOPAY?",
-    "UNOPAY is a digital banking app that helps you spend, save, and send money with clear fees and a calm, simple interface.",
+    "What is UNOPE?",
+    "UNOPE is a digital banking app that helps you spend, save, and send money with clear fees and a calm, simple interface.",
   ],
   [
-    "Is UNOPAY a bank?",
-    "UNOPAY is a financial technology company. Banking services are provided by [Licensed Bank Partner].",
+    "Is UNOPE a bank?",
+    "UNOPE is a financial technology company. Banking services are provided by [Licensed Bank Partner].",
   ],
   [
-    "Is my money safe with UNOPAY?",
+    "Is my money safe with UNOPE?",
     "Your funds are held at [Licensed Bank Partner]. We use encryption, two-factor authentication, and fraud monitoring to protect your account. Insurance coverage depends on the partner bank's terms.",
   ],
   ["Are there any monthly fees?", "[Insert actual fee structure]. See the full fee schedule."],
@@ -21,7 +21,7 @@ const FAQ = [
     "How long does it take to open an account?",
     "Most people finish signup in under 10 minutes. Identity verification may take additional time.",
   ],
-  ["Can I use UNOPAY for business expenses?", "Yes, with a separate business space in the app."],
+  ["Can I use UNOPE for business expenses?", "Yes, with a separate business space in the app."],
   [
     "How do I contact support?",
     "Reach our team at [support email] or through in-app chat. Hours: [insert hours].",

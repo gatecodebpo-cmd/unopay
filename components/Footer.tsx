@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
 const COLS: [string, [string, string][]][] = [
-  ["Product", [["Features", "/#features"], ["Security", "/#security"], ["Savings goals", "/#features"], ["Fee schedule", "/#features"]]],
-  ["Company", [["About", "/#about"], ["Careers", "#"], ["Press", "#"], ["Contact", "/#waitlist"]]],
+  ["Product", [["Features", "/#features"], ["Security", "/#security"], ["Savings goals", "/#features"], ["Pricing", "/pricing"]]],
+  ["Company", [["About", "/about"], ["Careers", "#"], ["Press", "#"], ["Contact", "/contact"]]],
   ["Resources", [["Blog", "#"], ["FAQ", "/#faq"], ["Help Center", "/#faq"]]],
   ["Legal", [["Privacy Policy", "#"], ["Terms of Service", "#"], ["Cookie Policy", "#"], ["Accessibility", "#"]]],
 ];
@@ -125,7 +125,7 @@ export default function Footer() {
       <div className="wrap footer-body">
         <div className="footer-top">
           <div className="footer-brand">
-            <p className="tagline">UNOPAY — Money that feels invisible.</p>
+            <p className="tagline">UNOPE — Money that feels invisible.</p>
           </div>
           {COLS.map(([title, links]) => (
             <div className="footer-col" key={title}>
@@ -141,14 +141,14 @@ export default function Footer() {
 
         <hr />
         <p className="disclaimer">
-          UNOPAY is a financial technology company, not a bank. Banking services and deposit
+          UNOPE is a financial technology company, not a bank. Banking services and deposit
           products are provided by [Licensed Bank Partner]. Eligibility, fees, and terms apply.
           This website is for informational purposes only and does not constitute financial advice.
         </p>
         <hr />
 
         <div className="footer-bottom">
-          <p className="copy">© 2026 UNOPAY. All rights reserved.</p>
+          <p className="copy">© 2026 UNOPE. All rights reserved.</p>
           <div className="socials">
             {SOCIALS.map(([name, file]) => (
               <a key={name} href="#" aria-label={name}>
@@ -162,7 +162,7 @@ export default function Footer() {
 
       {/* giant wordmark, cropped by the bottom edge */}
       <div className="f-word" aria-hidden>
-        {"UNOPAY".split("").map((c, i) => (
+        {"UNOPE".split("").map((c, i) => (
           <span className="mk" key={i}>
             <span className="ch">{c}</span>
           </span>

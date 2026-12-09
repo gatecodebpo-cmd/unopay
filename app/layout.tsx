@@ -24,9 +24,9 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "UNOPAY — Money that feels invisible",
+  title: "UNOPE — Money that feels invisible",
   description:
-    "UNOPAY is a private banking app that handles your everyday spending, transfers, and savings with clear fees and no clutter.",
+    "UNOPE is a private banking app that handles your everyday spending, transfers, and savings with clear fees and no clutter.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

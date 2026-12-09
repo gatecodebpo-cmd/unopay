@@ -90,11 +90,11 @@ export default function About() {
             <span className="pill on-dark">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/assets/ui/lime-dot.svg" alt="" />
-              About UNOPAY
+              About UNOPE
             </span>
             <h2>Banking that stays out of your way</h2>
             <p>
-              Most banking apps are built to keep you checking them. UNOPAY is built to help you
+              Most banking apps are built to keep you checking them. UNOPE is built to help you
               forget about money until you need to act. We keep the important controls in front of
               you and remove the rest.
             </p>
@@ -115,7 +115,7 @@ export default function About() {
                   <span className="t">9:41</span>
                 </div>
                 <div className="lock-word">
-                  {"UNOPAY".split("").map((c, i) => (
+                  {"UNOPE".split("").map((c, i) => (
                     <span key={i}>{c}</span>
                   ))}
                 </div>
@@ -129,7 +129,7 @@ export default function About() {
                 <div className="home" />
                 <div className="dash">
                   <div className="status">
-                    <span className="w">UNOPAY</span>
+                    <span className="w">UNOPE</span>
                     <span className="p">PERSONAL</span>
                   </div>
                   <div className="bal">
