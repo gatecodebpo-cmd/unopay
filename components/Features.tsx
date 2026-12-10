@@ -63,7 +63,6 @@ function Viz({ i }: { i: number }) {
             <i />
             <i />
           </div>
-          <span className="viz-tag">Food · Home · Travel</span>
         </div>
       );
     case 1:

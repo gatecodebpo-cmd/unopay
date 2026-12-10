@@ -3018,3 +3018,17 @@ svg {
   .f-word { height: 24vw; }
   .f-word .mk { font-size: 36.5vw; letter-spacing: -0.03em; }
 }
+
+/* landing Features: fluid (full width, same side spacing as the header) */
+.features > .wrap { max-width: none; padding-inline: 6.67vw; }
+@media (max-width: 960px) { .features > .wrap { padding-inline: 20px; } }
+
+/* pinned sections: content is scaled to fit the viewport; never let it widen the page */
+.pinned { overflow-x: clip; }
+/* landing Calm score: fluid, same side spacing as Features and the header */
+.calm > .wrap { max-width: none; padding-inline: 6.67vw; }
+@media (max-width: 960px) { .calm > .wrap { padding-inline: 20px; } }
+
+/* alerts card: toggles wrap instead of overflowing the card */
+.toggles { flex-wrap: wrap; gap: 10px 14px; }
+.tgl { white-space: nowrap; }

@@ -8,11 +8,29 @@ export const MOBILE = "(max-width: 960px), (max-height: 539px)";
 
 /** Scale a section's content so it always fits inside one viewport while pinned. */
 export function fitContent(content: HTMLElement) {
+  gsap.set(content, { clearProps: "width,maxWidth,marginLeft,marginRight,paddingLeft,paddingRight,flex" });
   gsap.set(content, { scale: 1 });
   const h = content.offsetHeight;
   const avail = window.innerHeight - 120; // room for the fixed nav + breathing space
   const s = Math.max(0.5, Math.min(1, avail / h));
   gsap.set(content, { scale: s, transformOrigin: "50% 50%" });
+  // Scaling shrinks the content toward the middle and leaves empty side gutters.
+  // Make the box wider by 1/s so, once scaled, it still spans exactly the same width.
+  if (s < 1 && content.parentElement) {
+    const parentW = content.parentElement.clientWidth;
+    const w = content.offsetWidth;
+    const cs = getComputedStyle(content);
+    const newW = w / s;
+    gsap.set(content, {
+      maxWidth: "none",
+      flex: "none",
+      width: newW,
+      marginLeft: (parentW - newW) / 2,
+      marginRight: 0,
+      paddingLeft: parseFloat(cs.paddingLeft) / s,
+      paddingRight: parseFloat(cs.paddingRight) / s,
+    });
+  }
 }
 
 /**
@@ -43,7 +61,7 @@ export function pinStory(
   });
   const undo = () => {
     el.classList.remove("pinned");
-    gsap.set(content, { clearProps: "transform" });
+    gsap.set(content, { clearProps: "transform,width,maxWidth,marginLeft,marginRight,paddingLeft,paddingRight,flex" });
   };
   return { tl, st: tl.scrollTrigger!, undo };
 }
