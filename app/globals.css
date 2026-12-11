@@ -3032,3 +3032,7 @@ svg {
 /* alerts card: toggles wrap instead of overflowing the card */
 .toggles { flex-wrap: wrap; gap: 10px 14px; }
 .tgl { white-space: nowrap; }
+
+/* header hairline must sit beneath the open dropdown */
+.nav-hair { z-index: 0; }
+.nav-links { z-index: 3; }
